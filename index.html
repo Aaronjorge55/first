@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pedido 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+}
+
+@media (max-width: 500px) {
+    .card {
+        width: 85%;
+        top: 35%;
+    }
+}
+
+.envelope {
+    width: 180px;
+    height: 130px;
+    background: #ff6b81;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-bottom: 65px solid #ff4757;
+    transition: 0.5s;
+}
+
+.open .envelope::before {
+    transform: rotateX(180deg);
+}
+
+.card {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 300px;
+    max-width: 90%;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.5s;
+}
+
+.open .card {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #2ed573;
+    color: white;
+}
+
+#no {
+    background: #ff4757;
+    color: white;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    animation: subir 4s linear infinite;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-600px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <div class="envelope" onclick="abrirCarta()"></div>
+
+    <div class="card">
+        <h2>Oi 💖</h2>
+        <p>
+            Eu tava aqui pensando em você (que novidade, né?) e em como, sem perceber, você virou uma parte muito importante da minha vida.<br><br>
+            É estranho explicar, mas tudo fica mais leve quando eu falo contigo… a vida parece até melhor.<br><br>
+            Você é tão bela quanto uma volta do Leclerc ao pôr do sol… uma pessoa incrível, bonita e impossível de não admirar.<br><br>
+            E eu gosto disso… gosto de você, gosto da forma como você me faz sentir.<br><br>
+            Então… sem complicar muito:
+        </p>
+
+        <h3>Quer namorar comigo? 💘</h3>
+
+        <div class="buttons">
+            <button id="yes" onclick="aceitou()">SIM 💘</button>
+            <button id="no" onclick="nao()">NÃO 😈</button>
+        </div>
+    </div>
+</div>
+
+<audio id="musica" src="musica.mp3"></audio>
+
+<script>
+function abrirCarta() {
+    document.getElementById("container").classList.add("open");
+
+    const musica = document.getElementById("musica");
+    musica.volume = 0.3;
+    musica.play().catch(() => {
+        document.body.addEventListener("click", () => musica.play(), { once: true });
+    });
+
+    setInterval(criarCoracao, 300);
+}
+
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+function aceitou() {
+    window.location.href = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz7oPzFAzJKjaVHQi82Ycz88PFrvIA8RrdEQ&s";
+}
+
+function nao() {
+    window.location.href = "troll.jpg";
+}
+</script>
+
+</body>
+</html>
